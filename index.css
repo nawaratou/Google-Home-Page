@@ -1,0 +1,130 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY GLOBAL */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* BARRE DU HAUT */
+.haut {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  display: flex;
+  gap: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  color: #202124;
+  background-color: transparent;
+  padding: 4px 8px;
+}
+
+/* Effet au survol uniquement sur "Gmail" */
+.Gmail:hover {
+  background-color: rgba(0, 128, 0, 0.15);
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+/* CONTENEUR CENTRAL */
+.container {
+  text-align: center;
+  margin-top: 80px; /* espace sous la barre du haut */
+  width: 100%;
+  max-width: 600px;
+}
+
+/* LOGO GOOGLE */
+.google-logo {
+  display: flex;
+  font-size: 7rem;
+  font-weight: bold;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+.g { color: #4285F4; }
+.o1 { color: #EA4335; }
+.o2 { color: #FBBC05; }
+.g2 { color: #4285F4; }
+.l { color: #34A853; }
+.e { color: #EA4335; }
+
+/* BARRE DE RECHERCHE */
+.search-box input {
+  width: 100%;
+  max-width: 500px;
+  padding: 12px 15px;
+  border: 2px solid gray;
+  border-radius: 25px;
+  font-size: 16px;
+  transition: box-shadow 0.2s;
+}
+
+.search-box input:hover{
+      background-color: #fff;
+}
+
+/* BOUTONS */
+.buttons {
+  margin-top: 20px;
+}
+
+.buttons button {
+  background-color: #f8f9fa;
+  border: none;
+  padding: 8px 18px;
+  margin: 5px;
+  color: #202124;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background-color 0.2s;
+}
+
+.buttons button:hover {
+  color:  #34A853;
+}
+
+/* TEXTES DU BAS */
+.location {
+  margin-top: 60px;
+  font-size: 14px;
+  color: #555;
+}
+
+.legal {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #777;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+  .google-logo {
+    font-size: 4rem;
+  }
+  .search-box input {
+    font-size: 14px;
+  }
+  .buttons button {
+    font-size: 13px;
+    padding: 8px 14px;
+  }
+  .haut {
+    right: 20px;
+    gap: 15px;
+    font-size: 14px;
+  }
+}
