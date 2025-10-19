@@ -13,7 +13,9 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: 50vh;
+  overflow-x: hidden;
+  position: relative;
 }
 
 /* BARRE DU HAUT */
@@ -22,36 +24,44 @@ body {
   top: 20px;
   right: 40px;
   display: flex;
+  justify-content: flex-end;
+  align-items: center;
   gap: 25px;
   font-size: 16px;
   cursor: pointer;
   color: #202124;
   background-color: transparent;
-  padding: 4px 8px;
+  padding: 6px 15px;
+  width: auto;
 }
 
-/* Effet au survol uniquement sur "Gmail" */
+.Gmail {
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
 .Gmail:hover {
   background-color: rgba(0, 128, 0, 0.15);
-  border-radius: 6px;
-  padding: 4px 8px;
 }
 
 /* CONTENEUR CENTRAL */
 .container {
   text-align: center;
-  margin-top: 80px; /* espace sous la barre du haut */
+  margin-top: 80px;
   width: 100%;
   max-width: 600px;
+  position: relative;
 }
 
 /* LOGO GOOGLE */
 .google-logo {
   display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
   font-size: 7rem;
   font-weight: bold;
   margin-bottom: 30px;
-  justify-content: center;
 }
 
 .g { color: #4285F4; }
@@ -63,7 +73,7 @@ body {
 
 /* BARRE DE RECHERCHE */
 .search-box input {
-  width: 100%;
+  width: 90%;
   max-width: 500px;
   padding: 12px 15px;
   border: 2px solid gray;
@@ -72,8 +82,9 @@ body {
   transition: box-shadow 0.2s;
 }
 
-.search-box input:hover{
-      background-color: #fff;
+.search-box input:focus {
+  outline: none;
+  box-shadow: 0 0 6px rgba(66, 133, 244, 0.5);
 }
 
 /* BOUTONS */
@@ -94,7 +105,7 @@ body {
 }
 
 .buttons button:hover {
-  color:  #34A853;
+  color: #34A853;
 }
 
 /* TEXTES DU BAS */
@@ -110,21 +121,83 @@ body {
   color: #777;
 }
 
-/* RESPONSIVE DESIGN */
 @media (max-width: 600px) {
+  .haut {
+    position: static;
+    justify-content: center;
+    gap: 15px;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
   .google-logo {
     font-size: 4rem;
   }
+
   .search-box input {
+    width: 90%;
     font-size: 14px;
   }
+
   .buttons button {
     font-size: 13px;
     padding: 8px 14px;
   }
+
+  .container {
+    margin-top: 60px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 768px) {
   .haut {
-    right: 20px;
-    gap: 15px;
-    font-size: 14px;
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    font-size: 15px;
+  }
+
+  .google-logo {
+    font-size: 5rem;
+  }
+
+  .search-box input {
+    width: 85%;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .haut {
+    position: fixed;
+    top: 20px;
+    right: 40px;
+    justify-content: flex-end;
+    gap: 30px;
+    font-size: 15px;
+  }
+
+  .google-logo {
+    font-size: 6rem;
+  }
+}
+
+
+@media (min-width: 1025px) {
+  .haut {
+    position: absolute;
+    top: 20px;
+    left: 25rem;
+    justify-content: flex-end;
+    gap: 25px;
+    font-size: 16px;
+    transform: none;
+  }
+
+  .google-logo {
+    font-size: 7rem;
   }
 }
